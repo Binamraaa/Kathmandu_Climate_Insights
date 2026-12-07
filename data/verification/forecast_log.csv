@@ -636,11 +636,17 @@ issued,target,horizon,source,max,min,max_lo,max_hi,rain_prob,umbrella,live,run
 2026-12-06,2026-12-08,2,Champion v2 / Rain v1,19.5,5.8,,,0.04,False,True,morning
 2026-12-05,2026-12-08,3,Champion v2 / Rain v1,20.1,5.9,,,0.04,False,True,evening
 2026-12-05,2026-12-08,3,Champion v2 / Rain v1,20.1,5.9,,,0.04,False,True,morning
+2026-12-07,2026-12-08,1,MOS v2.1 (pruned) (6 weather models),19.2,6.1,17.9,20.6,0.03,False,True,morning
+2026-12-07,2026-12-08,1,Open-Meteo raw (reference),17.6,7.7,,,0.0,False,True,morning
 2026-12-06,2026-12-08,2,Open-Meteo raw (reference),18.1,7.8,,,0.0,False,True,evening
 2026-12-06,2026-12-08,2,Open-Meteo raw (reference),17.8,8.4,,,0.0,False,True,morning
 2026-12-05,2026-12-08,3,Open-Meteo raw (reference),18.7,7.5,,,0.0,False,True,evening
 2026-12-05,2026-12-08,3,Open-Meteo raw (reference),18.0,8.6,,,0.0,False,True,morning
+2026-12-07,2026-12-09,2,Champion v2 / Rain v1,19.3,5.8,,,0.03,False,True,morning
 2026-12-06,2026-12-09,3,Champion v2 / Rain v1,19.8,5.6,,,0.04,False,True,evening
 2026-12-06,2026-12-09,3,Champion v2 / Rain v1,19.8,5.6,,,0.04,False,True,morning
+2026-12-07,2026-12-09,2,Open-Meteo raw (reference),18.1,6.8,,,0.0,False,True,morning
 2026-12-06,2026-12-09,3,Open-Meteo raw (reference),17.6,6.0,,,0.0,False,True,evening
 2026-12-06,2026-12-09,3,Open-Meteo raw (reference),17.9,6.6,,,0.0,False,True,morning
+2026-12-07,2026-12-10,3,Champion v2 / Rain v1,19.7,5.5,,,0.04,False,True,morning
+2026-12-07,2026-12-10,3,Open-Meteo raw (reference),17.7,6.0,,,0.0,False,True,morning
