@@ -2,43 +2,11 @@
   "issued_for": "2026-12-06",
   "days": [
     {
-      "date": "2026-12-06",
-      "horizon": 1,
-      "model": "MOS v2.1 (pruned) (6 weather models)",
-      "max_temp_c": 20.0,
-      "min_temp_c": 6.9,
-      "rain_prob": 0.02,
-      "umbrella": false,
-      "outfit": "Warm (20–25°C), bring a layer for mild",
-      "layer": true,
-      "max_range_c": [
-        18.9,
-        21.4
-      ],
-      "min_range_c": [
-        5.7,
-        8.7
-      ],
-      "run": "morning",
-      "updated_at": "2026-12-06T07:28+05:45",
-      "extras": {
-        "uv_max": 4.7,
-        "gust_max": 28.4,
-        "rh_mean": 73,
-        "feels_max_adj": -1.9,
-        "feels_min_adj": -1.4,
-        "morning_frac": 0.55,
-        "evening_frac": 0.47,
-        "aqi_max": 152,
-        "pm25_max": 101.7
-      }
-    },
-    {
       "date": "2026-12-07",
       "horizon": 1,
       "model": "MOS v2.1 (pruned) (6 weather models)",
-      "max_temp_c": 19.1,
-      "min_temp_c": 6.6,
+      "max_temp_c": 19.2,
+      "min_temp_c": 6.8,
       "rain_prob": 0.03,
       "umbrella": false,
       "outfit": "Mild (15–20°C)",
@@ -49,20 +17,20 @@
       ],
       "min_range_c": [
         5.2,
-        7.8
+        8.1
       ],
-      "run": "evening",
-      "updated_at": "2026-12-06T21:37+05:45",
+      "run": "morning",
+      "updated_at": "2026-12-07T07:38+05:45",
       "extras": {
-        "uv_max": 4.55,
-        "gust_max": 27.4,
+        "uv_max": 4.75,
+        "gust_max": 28.4,
         "rh_mean": 75,
-        "feels_max_adj": -2.1,
-        "feels_min_adj": -1.5,
-        "morning_frac": 0.55,
+        "feels_max_adj": -1.9,
+        "feels_min_adj": -1.7,
+        "morning_frac": 0.53,
         "evening_frac": 0.47,
-        "aqi_max": 170,
-        "pm25_max": 99.7
+        "aqi_max": 154,
+        "pm25_max": 101.0
       }
     },
     {
@@ -75,18 +43,18 @@
       "umbrella": false,
       "outfit": "Mild (15–20°C)",
       "layer": false,
-      "run": "evening",
-      "updated_at": "2026-12-06T21:37+05:45",
+      "run": "morning",
+      "updated_at": "2026-12-07T07:38+05:45",
       "extras": {
-        "uv_max": 4.85,
-        "gust_max": 28.1,
-        "rh_mean": 70,
-        "feels_max_adj": -2.2,
-        "feels_min_adj": -0.5,
-        "morning_frac": 0.47,
-        "evening_frac": 0.36,
-        "aqi_max": 169,
-        "pm25_max": 110.8
+        "uv_max": 4.9,
+        "gust_max": 29.9,
+        "rh_mean": 71,
+        "feels_max_adj": -2.1,
+        "feels_min_adj": -1.4,
+        "morning_frac": 0.44,
+        "evening_frac": 0.35,
+        "aqi_max": 167,
+        "pm25_max": 114.8
       }
     },
     {
@@ -99,23 +67,23 @@
       "umbrella": false,
       "outfit": "Mild (15–20°C)",
       "layer": false,
-      "run": "evening",
-      "updated_at": "2026-12-06T21:37+05:45",
+      "run": "morning",
+      "updated_at": "2026-12-07T07:38+05:45",
       "extras": {
-        "uv_max": 3.9,
-        "gust_max": 22.0,
-        "rh_mean": 79,
-        "feels_max_adj": -1.5,
-        "feels_min_adj": -2.0,
-        "morning_frac": 0.55,
-        "evening_frac": 0.45,
-        "aqi_max": 161,
-        "pm25_max": 98.5
+        "uv_max": 4.05,
+        "gust_max": 22.7,
+        "rh_mean": 77,
+        "feels_max_adj": -1.4,
+        "feels_min_adj": -1.9,
+        "morning_frac": 0.5,
+        "evening_frac": 0.44,
+        "aqi_max": 166,
+        "pm25_max": 106.4
       }
     }
   ],
-  "mode": "evening",
-  "generated_at": "2026-12-06T21:37+05:45",
+  "mode": "morning",
+  "generated_at": "2026-12-07T07:38+05:45",
   "input_source": "Open-Meteo (bias-corrected)",
   "location": "Kathmandu (Tribhuvan Airport)"
 }
