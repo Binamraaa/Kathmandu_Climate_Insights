@@ -197,6 +197,19 @@ python -m src.verify report
 
 For days 1–3: error and warm/cold bias for high and low, clothing-band accuracy, how often the actual high fell inside the forecast range, rain caught vs false alarms, side by side with the typical-app reference. About 30 verified days gives a fair picture; that's also the point to consider a rolling bias correction.
 
+## 9. Google WeatherNext 3 comparison (one-time setup)
+
+Logs Google's WeatherNext 3 forecast next to K Laune's for each day that has passed, so `verify report` and the app's track record compare all three sources. Code: `src/weathernext.py`. Nothing changes until the two repo secrets exist.
+
+1. **Google Cloud project.** At console.cloud.google.com, create a project (free; no billing needed for noncommercial Earth Engine). Register it for Earth Engine at code.earthengine.google.com/register as noncommercial / research.
+2. **Service account.** In the project: IAM & Admin → Service accounts → Create (for example `k-laune-forecast`). Give it the "Earth Engine Resource Viewer" role. Under Keys, add a JSON key and keep the file private (never commit it).
+3. **Ask Google for access.** Fill in the WeatherNext Data Request Form (linked from developers.google.com/weathernext/guides/access-forecast) with the service account's email (`…@<project-id>.iam.gserviceaccount.com`), and your own Google email if you want to explore in Colab too. Approval takes about 5–7 business days and covers Earth Engine, BigQuery and Cloud Storage.
+4. **Repo secrets.** GitHub → Settings → Secrets and variables → Actions → New repository secret: `WEATHERNEXT_SA_KEY` = the whole JSON key file, `WEATHERNEXT_PROJECT` = the project id.
+5. **Check it.** On the laptop: `pip install earthengine-api`, `earthengine authenticate`, then `set WEATHERNEXT_PROJECT=<project-id>` and `python -m src.weathernext check`. Then run the Action by hand once and look for "Logged … WeatherNext 3 rows".
+6. **Backtest (step 2).** `python -m src.weathernext backtest --start 2024-01-01` pulls Google's past next-day forecasts against the station record (saved to `data/weathernext_backtest.csv`, not committed). If it is close to or better than MOS v2.1 (High 1.09, Low 0.81 °C), add it as a MOS input and retrain.
+
+Licence: data for times at least an hour in the past is CC BY 4.0 (credit "Google WeatherNext"); live and future times fall under Google's experimental real-time terms, so the log only adds past days and the app never shows WeatherNext 3 as a forecast.
+
 ## Troubleshooting
 
 | Problem | Fix |

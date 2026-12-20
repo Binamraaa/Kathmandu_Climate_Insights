@@ -2,7 +2,9 @@
 
 Every time `export_forecast` runs, it appends the 3-day forecast (plus a raw
 Open-Meteo forecast as a "typical weather app" reference) to
-data/verification/forecast_log.csv.
+data/verification/forecast_log.csv. Once Google's WeatherNext 3 is set up,
+`python -m src.weathernext log` adds its forecasts for the same days as a third
+source (see src/weathernext.py).
 
 You add what actually happened (MFD/DHM daily bulletin, your own notes):
     python -m src.verify add 2026-10-13 --min 14.5            # same morning's MFD bulletin
@@ -51,7 +53,7 @@ def log_forecast(fc: dict, reference: pd.DataFrame | None = None, live: bool = T
     rows = []
     for d in fc["days"]:
         rows.append({"issued": issued, "target": d["date"], "horizon": d["horizon"], "source": d["model"],
-                     "max": d["max_temp_c"], "min": d["min_temp_c"],
+                     "max": d["max_temp_c"], "min": d["min_temp_c"], "max_raw": d.get("max_raw_c"),
                      "max_lo": (d.get("max_range_c") or [None, None])[0], "max_hi": (d.get("max_range_c") or [None, None])[1],
                      "rain_prob": d["rain_prob"], "umbrella": d["umbrella"], "live": live, "run": run})
     if reference is not None:
@@ -100,6 +102,52 @@ def add_observation(day: str, tmax: float | None, tmin: float | None, rain_mm: f
 
 
 # ------------------------------------------------------------------ scorecard
+WN3_SOURCE = "WeatherNext 3 (Google, station head)"
+
+
+def source_group(source: pd.Series) -> np.ndarray:
+    s = source.astype(str)
+    return np.where(s.str.contains("reference"), "Typical app",
+           np.where(s.str.startswith("WeatherNext"), "Google WeatherNext 3", "K Laune"))
+
+
+def track_record(days: int = 14, today: str | None = None) -> dict | None:
+    """Recent hits and misses for the app: what K Laune said the evening before
+    (the morning run if the evening one is missing) versus what the station saw.
+    Includes Google's WeatherNext 3 for the same days once it is being logged."""
+    if not FLOG.exists() or not OBS.exists():
+        return None
+    f, o = pd.read_csv(FLOG), pd.read_csv(OBS)
+    if "run" not in f:
+        f["run"] = "evening"
+    f["run"] = f["run"].fillna("evening")
+    f["group"] = source_group(f.source)
+    # "said the day before": evening run, horizon 1; morning run (issued as of yesterday), horizon 1
+    f = f[f.horizon == 1].copy()
+    f["pref"] = (f.run == "evening").astype(int)
+    o = o.rename(columns={"date": "target", "max": "obs_max", "min": "obs_min"}).dropna(subset=["obs_max", "obs_min"], how="all")
+    if today:
+        o = o[o.target < today]
+    o = o.sort_values("target").tail(days)
+    out = {"days": [], "n": 0}
+    for grp, key in [("K Laune", "k"), ("Google WeatherNext 3", "wn3"), ("Typical app", "app")]:
+        g = f[f.group == grp].sort_values("pref").drop_duplicates("target", keep="last").merge(o, on="target")
+        if g.empty:
+            continue
+        hi_err = (g["max"] - g.obs_max).abs()
+        lo_err = (g["min"] - g.obs_min).abs()
+        out[key] = {"n": int(g.target.nunique()), "max_mae": round(float(hi_err.mean()), 1) if hi_err.notna().any() else None,
+                    "min_mae": round(float(lo_err.mean()), 1) if lo_err.notna().any() else None,
+                    "within2": int(((hi_err.fillna(0) <= 2) & (lo_err.fillna(0) <= 2)).sum())}
+        if key == "k":
+            out["n"] = out[key]["n"]
+            for _, r in g.sort_values("target").iterrows():
+                val = lambda v: None if pd.isna(v) else round(float(v), 1)
+                out["days"].append({"date": r.target, "said_max": val(r["max"]), "said_min": val(r["min"]),
+                                    "obs_max": val(r.obs_max), "obs_min": val(r.obs_min)})
+    return out if out["n"] else None
+
+
 def report():
     if not FLOG.exists() or not OBS.exists():
         raise SystemExit("Need both a forecast log and observations. Run export_forecast, then `verify add` for past days.")
@@ -115,16 +163,15 @@ def report():
     m = f.merge(o, on="target")
     if m.empty:
         raise SystemExit("No forecast days have observations yet.")
-    m["source_group"] = np.where(m.source.str.contains("reference"), "Typical app (raw Open-Meteo)",
-                         np.where(m.source.str.startswith("MOS"), "K Laune: MOS", "K Laune: station model"))
-    m["k_laune"] = ~m.source.str.contains("reference")
+    m["group"] = source_group(m.source)
+    m["k_laune"] = m.group == "K Laune"
     m["wet"] = np.where(m.rain_mm.isna(), np.nan, (m.rain_mm >= WET_MM).astype(float))
     band = lambda t: np.digitize(t, BAND_EDGES)
 
     print(f"Verified days: {m.target.nunique()} ({m.target.min()} → {m.target.max()})\n")
     rows = []
-    for (h, k), g in m.groupby(["lead", "k_laune"]):
-        r = {"Horizon": h, "Source": "K Laune" if k else "Typical app", "Days": len(g),
+    for (h, k), g in m.groupby(["lead", "group"]):
+        r = {"Horizon": h, "Source": k, "Days": len(g),
              "Max MAE": (g["max"] - g.obs_max).abs().mean(), "Max bias": (g["max"] - g.obs_max).mean(),
              "Min MAE": (g["min"] - g.obs_min).abs().mean(), "Min bias": (g["min"] - g.obs_min).mean(),
              "Band right": (lambda h: np.mean(band(h["max"]) == band(h.obs_max)) if len(h) else np.nan)(g.dropna(subset=["obs_max"]))}
@@ -150,9 +197,11 @@ def report():
     print(fmt.to_string(index=False))
 
     d1 = res[res.Horizon == "Day 1"].set_index("Source")
-    if {"K Laune", "Typical app"} <= set(d1.index) and d1["Max MAE"].notna().all():
-        diff = d1.loc["Typical app", "Max MAE"] - d1.loc["K Laune", "Max MAE"]
-        print(f"\nTomorrow's high: K Laune is {abs(diff):.2f} °C {'more' if diff > 0 else 'less'} accurate than a typical app.")
+    for other, name in [("Typical app", "a typical app"), ("Google WeatherNext 3", "Google's WeatherNext 3")]:
+        if {"K Laune", other} <= set(d1.index) and d1.loc[["K Laune", other], "Max MAE"].notna().all():
+            diff = d1.loc[other, "Max MAE"] - d1.loc["K Laune", "Max MAE"]
+            print(f"\nTomorrow's high: K Laune is {abs(diff):.2f} °C {'more' if diff > 0 else 'less'} accurate than {name}"
+                  f" ({int(d1.loc[other, 'Days'])} days).")
     n = m[m.k_laune & (m.horizon == 1)].target.nunique()
     if n < 14:
         print(f"Only {n} verified days for tomorrow's forecast so far. Treat these numbers as early signs; ~30 days gives a fair picture.")

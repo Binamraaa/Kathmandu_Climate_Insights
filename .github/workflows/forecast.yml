@@ -32,6 +32,9 @@ concurrency:
 jobs:
   forecast:
     runs-on: ubuntu-latest
+    env:
+      # Google WeatherNext 3 comparison runs only once these repo secrets exist (see SETUP.md).
+      HAS_WEATHERNEXT: ${{ secrets.WEATHERNEXT_SA_KEY != '' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -64,13 +67,28 @@ jobs:
         # An outage must not block the forecast, but it shows as a warning on the run page.
         run: |
           python -m src.fetch_observations || echo "::warning title=Observations::fetch_observations failed, see this step's log"
+      - name: Google WeatherNext 3 (comparison log)
+        # Adds Google's forecast for days that have already passed, next to K Laune's own,
+        # so `verify report` and the app's track record can compare them. Non-fatal.
+        if: env.HAS_WEATHERNEXT == 'true'
+        env:
+          WEATHERNEXT_SA_KEY: ${{ secrets.WEATHERNEXT_SA_KEY }}
+          WEATHERNEXT_PROJECT: ${{ secrets.WEATHERNEXT_PROJECT }}
+        run: |
+          pip install --quiet "earthengine-api>=1.0" \
+            && python -m src.weathernext log \
+            || echo "::warning title=WeatherNext 3::logging failed, see this step's log"
+      - name: Share picture (docs/today.png)
+        # The link-preview picture for WhatsApp/Viber/Facebook. Non-fatal.
+        run: |
+          python -m src.share_image || echo "::warning title=Share picture::share_image failed, see this step's log"
       - name: Commit the new forecast
         run: |
           # A neutral author that isn't linked to any GitHub account, so automated
           # forecast commits don't show up as a "contributor".
           git config user.name "K Laune forecast"
           git config user.email "forecast@k-laune.invalid"
-          git add docs/forecast.json data/verification/forecast_log.csv data/verification/observations.csv
+          git add docs/forecast.json docs/today.png data/verification/forecast_log.csv data/verification/observations.csv
           if git diff --staged --quiet; then
             echo "Nothing new to commit."
             exit 0

@@ -8,6 +8,9 @@ The mode follows the Nepal clock automatically, so a delayed run still does the 
 thing. Today's forecast from the morning run is kept in the file all day, so the app
 can show "today" in the daytime and "tomorrow" in the evening.
 
+Live runs also apply the rolling bias fix to the highs (src/bias_fix.py) and add a
+short track record (what K Laune said vs what the station saw) for the app.
+
     python -m src.export_forecast                 # mode from the clock
     python -m src.export_forecast --mode morning  # force a mode
     python -m src.export_forecast --skip-if-done  # backup crons: no-op if this run already happened today
@@ -71,6 +74,22 @@ def build(daily: pd.DataFrame, mode: str, now: datetime, temp, rain, mos, live: 
     return fc
 
 
+def fix_highs(fc: dict, mode: str, layer_scale: float) -> dict:
+    """Rolling bias fix on the new highs; never allowed to break the forecast."""
+    try:
+        from src.bias_fix import apply
+        from src.verify import FLOG, OBS
+        if FLOG.exists() and OBS.exists():
+            fc = apply(fc, mode, pd.read_csv(FLOG), pd.read_csv(OBS), layer_scale=layer_scale)
+            for d in fc["days"]:
+                if "bias_fix_c" in d:
+                    print(f"  bias fix {d['date']}: high {d['max_raw_c']} -> {d['max_temp_c']} °C "
+                          f"({d['bias_fix_c']:+.2f}, last {d['bias_fix_days']} verified days)")
+    except Exception as e:  # noqa: BLE001
+        print(f"  (bias fix skipped: {e})")
+    return fc
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=["morning", "evening"], help="default: morning before 12:00 Nepal time, else evening")
@@ -103,12 +122,20 @@ def main():
         cal = load_calibration()
         fc = build(apply_calibration(fetch_recent(45), cal), mode, now, temp, rain, mos, live=True)
         fc["input_source"] = "Open-Meteo" + (" (bias-corrected)" if cal else " (raw)")
+        fc = fix_highs(fc, mode, (mos or {}).get("meta", {}).get("layer_scale", 0.3))
         try:
             from src.extras import attach, fetch_extras
             fc = attach(fc, fetch_extras())
         except Exception as e:  # noqa: BLE001 — extras refine the advice; the forecast stands without them
             print(f"  (UV / wind / air-quality extras unavailable: {e})")
         fc = merge_with_previous(fc, pd.Timestamp(now.date()), read_previous())
+        try:
+            from src.verify import track_record
+            track = track_record(14, today=str(now.date()))
+            if track:
+                fc["track"] = track
+        except Exception as e:  # noqa: BLE001 — the app works without it
+            print(f"  (track record unavailable: {e})")
 
     fc["location"] = "Kathmandu (Tribhuvan Airport)"
     OUT.parent.mkdir(exist_ok=True)

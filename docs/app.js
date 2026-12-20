@@ -290,7 +290,7 @@ function hairFront(style, col){
 /* ---------- Personalised looks for one forecast day ---------- */
 function looks(d, P){
   const x = d.extras || {}, span = d.max_temp_c - d.min_temp_c;
-  const pref = [-2, 0, 2][P.cold];
+  const pref = [-2, 0, 2][P.cold] + (P.adj || 0);   // adj: learnt from the daily "how did it feel?" taps
   // 8 am / 7 pm temperatures from the weather models' daily curve, scaled to our forecast low/high
   const morningT = d.min_temp_c + (x.morning_frac ?? 0.25) * span;
   const eveningT = d.min_temp_c + (x.evening_frac ?? 0.45) * span;
@@ -425,6 +425,18 @@ const I18N = {
     opt:{kid:"Kid", young:"Teen or young adult", adult:"Adult", elder:"Elder", m:"Man", f:"Woman", n:"Rather not say",
       walk:"Walk or bus", ride:"Scooter or bike", rideSub:"advice adds wind chill", cold0:"Feel it easily", cold1:"About average", cold2:"Rarely feel it",
       none:"None", mustache:"Mustache", beard:"Beard", yes:"Yes", no:"No"},
+    checkQ:(w, iso) => w === 0 ? "How did today's outfit feel?" : w === 1 ? "How did yesterday's outfit feel?" : `How did the outfit feel on ${dayName(iso).l}?`,
+    tooCold:"Too cold", justRight:"Just right", tooWarm:"Too warm", later:"Not now",
+    learnHow:"Your answers tune the advice to you.", learnt:n => `Tuned to you from ${n} answer${n === 1 ? "" : "s"} so far.`,
+    thanks:{cold:"Got it. I'll dress you a bit warmer from now on.", ok:"Nice, I'll keep it like this.", warm:"Got it. I'll go a bit lighter from now on."},
+    shareToday:"Share today's look", shareDay:"Share this look", install:"Add to home screen", saved:"Picture saved",
+    shareFail:"Couldn't make the picture on this phone", makeYours:"Make your own:",
+    trackTitle:"How close was K Laune?", yesterday:"Yesterday",
+    saidWas:(w, a, b, c, d) => `${w}: I said ${a}° / ${b}°, it was ${c}° / ${d}°.`,
+    within:(k, n) => `Within 2° on ${k} of the last ${n} days.`,
+    avgMiss:(a, b) => `On average off by ${a}° on highs and ${b}° on lows.`,
+    google:(a, b, n) => `Google's WeatherNext 3 on the same ${n} days: off by ${a}° on highs and ${b}° on lows.`,
+    checked:"Checked every day against the airport weather station's own reports.",
     hair:{}, styleName:{}, styleSub:{}, label:{}
   },
   ne: {
@@ -447,6 +459,18 @@ const I18N = {
     opt:{kid:"Kid", young:"Teen / youth", adult:"Adult", elder:"Senior", m:"केटा / पुरुष", f:"केटी / महिला", n:"भन्न चाहन्न",
       walk:"हिँडेर / bus मा", ride:"Scooter / bike मा", rideSub:"हावाको चिसो पनि हिसाब गर्छ", cold0:"छिट्टै जाडो लाग्छ", cold1:"Normal", cold2:"खासै जाडो लाग्दैन",
       none:"छैन", mustache:"जुँगा", beard:"दाह्री", yes:"हो", no:"होइन"},
+    checkQ:(w, iso) => w === 0 ? "आजको लुगा कस्तो भयो?" : w === 1 ? "हिजोको लुगा कस्तो भयो?" : `${dayName(iso).l} को लुगा कस्तो भयो?`,
+    tooCold:"जाडो भयो", justRight:"ठिक्क भयो", tooWarm:"गर्मी भयो", later:"पछि",
+    learnHow:"तपाईंको जवाफले सुझाव तपाईं अनुसार मिलाउँछ।", learnt:n => `अहिलेसम्म ${n} वटा जवाफबाट तपाईं अनुसार मिलाइसकेँ।`,
+    thanks:{cold:"बुझेँ, अबदेखि अलि न्यानो लुगा सुझाउँछु।", ok:"राम्रो, यस्तै राख्छु।", warm:"बुझेँ, अबदेखि अलि हल्का लुगा सुझाउँछु।"},
+    shareToday:"आजको look share गर्ने", shareDay:"यो look share गर्ने", install:"Home screen मा राख्ने", saved:"Photo save भयो",
+    shareFail:"यो phone मा photo बनाउन सकिएन", makeYours:"आफ्नै avatar बनाउनुहोस्:",
+    trackTitle:"K Laune कत्तिको मिल्यो?", yesterday:"हिजो",
+    saidWas:(w, a, b, c, d) => `${w}: ${a}° / ${b}° भनेको थिएँ, ${c}° / ${d}° भयो।`,
+    within:(k, n) => `पछिल्ला ${n} दिनमा ${k} दिन 2° भित्र मिल्यो।`,
+    avgMiss:(a, b) => `औसतमा दिउँसो ${a}° र बिहान ${b}° जति फरक।`,
+    google:(a, b, n) => `उही ${n} दिन Google को WeatherNext 3: दिउँसो ${a}° र बिहान ${b}° फरक।`,
+    checked:"हरेक दिन airport weather station को आफ्नै record सँग जाँचिन्छ।",
     hair:{short:"छोटो", buzz:"Buzz cut", curly:"Curly", tied:"बाँधेको", long:"लामो", bun:"जुरो", braid:"चुल्ठी", ponytail:"Ponytail", bob:"Bob cut"},
     styleName:{street:"Streetwear", smart:"Smart casual", dress:"Dress", kurta:"कुर्ता", daura:"दौरा-सुरुवाल", sari:"साडी"},
     styleSub:{street:"T-shirt, hoodie, jeans", smart:"Shirt, blazer, pant", dress:"Dress, cardigan", kurta:"कुर्ता-सुरुवाल / पाइजामा", daura:"ढाका टोपीसँग", sari:"जाडोमा shawl सँग"},
@@ -491,7 +515,7 @@ const r = Math.round;
 const lc = s => /^T-shirt/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
 
 /* ===================== Profile ===================== */
-const DEFAULT = {age:"adult", sex:"m", skin:2, hair:"short", facial:"none", style:"smart", ride:false, cold:1, glasses:null, cap:true, sunglasses:true, mask:true};
+const DEFAULT = {age:"adult", sex:"m", skin:2, hair:"short", facial:"none", style:"smart", ride:false, cold:1, glasses:null, cap:true, sunglasses:true, mask:true, adj:0};
 function normalise(p){
   p = {...DEFAULT, ...p};
   if (p.style === "everyday") p.style = defaultStyle(p.age, p.sex);            // profiles saved by older versions
@@ -577,6 +601,7 @@ function render(i){
   document.getElementById("conf").textContent = d.max_range_c
     ? T().conf(r(d.max_temp_c), r(d.max_range_c[0]), r(d.max_range_c[1])) : T().confFar;
   meButton(); staticText();
+  rememberSeen(d, L); drawExtras();
 }
 function drawIdeas(L){
   const o = L[FOCUS], base = {...o, outfit:undefined};
@@ -627,6 +652,144 @@ function drawDays(){
     `<button class="day" type="button" aria-pressed="${j === SEL}" data-i="${j}"><span class="d">${dayName(d.date).s}</span>` +
     `<span class="t">${r(d.max_temp_c)}°</span>${d.umbrella ? '<span class="u" aria-hidden="true">☂</span>' : ""}</button>`).join("");
 }
+/* ===================== Coming back: daily comfort check, sharing, install, track record ===================== */
+// Each day the person can say how the outfit felt. Answers nudge their personal
+// "feels like" a little (P.adj, ±0.7° a tap, capped at ±3°), so the advice learns them.
+// Everything stays on the phone (localStorage); nothing is sent anywhere.
+const todayISO = () => new Date().toLocaleDateString("en-CA");
+const store = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch(e) { return fb; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+function toast(msg){
+  const el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); el.textContent = msg;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
+}
+function rememberSeen(d, L){
+  // what the person was shown for a day, so tomorrow we can ask how it felt
+  if (!FC || FC.sample) return;
+  const seen = store("klaune-seen", {});
+  seen[d.date] = {tiers: L.map(o => o.tier), head: headline(L)};
+  Object.keys(seen).sort().slice(0, -4).forEach(k => delete seen[k]);
+  keep("klaune-seen", seen);
+}
+function pendingCheck(){
+  const seen = store("klaune-seen", {}), done = store("klaune-felt", {}), today = todayISO(), late = new Date().getHours() >= 16;
+  const days = Object.keys(seen).filter(k => !done[k] && (k < today || (k === today && late))).sort();
+  const k = days[days.length - 1];
+  if (!k) return null;
+  const age = Math.round((new Date(today) - new Date(k)) / 864e5);
+  return age <= 2 ? {date:k, when: age === 0 ? 0 : age === 1 ? 1 : 2, head: seen[k].head} : null;
+}
+function drawCheck(){
+  const box = document.getElementById("check"), c = hasProfile ? pendingCheck() : null, t = T();
+  if (!c) { box.hidden = true; box.innerHTML = ""; return; }
+  const n = Object.keys(store("klaune-felt", {})).length;
+  box.hidden = false;
+  box.innerHTML = `<button class="x" type="button" data-v="skip" aria-label="${t.later}">×</button>` +
+    `<p>${t.checkQ(c.when, c.date)}<small>${c.head}</small></p><div class="row">` +
+    [["cold", t.tooCold], ["ok", t.justRight], ["warm", t.tooWarm]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("") +
+    `</div><small>${n ? t.learnt(n) : t.learnHow}</small>`;
+  box.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const v = b.dataset.v, done = store("klaune-felt", {});
+    done[c.date] = v; keep("klaune-felt", done);
+    if (v === "cold" || v === "warm") {
+      P.adj = Math.max(-3, Math.min(3, (P.adj || 0) + (v === "cold" ? -0.7 : 0.7)));
+      saveProfile();
+    }
+    if (v !== "skip") toast(t.thanks[v]);
+    render(SEL);
+  };
+}
+
+// Share the look as a picture: the person's own avatar, the day and the advice,
+// in the language they use. Phones get the share sheet; elsewhere it downloads.
+const svgImage = svg => new Promise((ok, bad) => {
+  const css = getComputedStyle(document.body);
+  const src = svg.replace(/var\(--floor\)/g, "rgba(34,38,75,.12)").replace("<svg ", '<svg width="292" height="472" ');
+  const img = new Image(); img.onload = () => ok(img); img.onerror = bad;
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src);
+});
+function wrap(g, text, maxW){
+  const words = text.split(" "), lines = [];
+  let line = "";
+  for (const w of words) { const t2 = line ? line + " " + w : w; if (g.measureText(t2).width > maxW && line) { lines.push(line); line = w; } else line = t2; }
+  if (line) lines.push(line);
+  return lines;
+}
+async function shareLook(){
+  const t = T(), d = FC.days[SEL], L = looks(d, P);
+  L.forEach((o, j) => { const k = `${SEL}:${j}:${o.tier}`; if (OVR[k]) o.outfit = OVR[k]; });
+  try { await document.fonts.ready; } catch(e) {}
+  const Wc = 1080, Hc = 1350, cv = document.createElement("canvas"); cv.width = Wc; cv.height = Hc;
+  const g = cv.getContext("2d"), cs = getComputedStyle(document.body);
+  const light = {cold:"#d9e6f4", mild:"#e2eee2", warm:"#f5ebcf", hot:"#f8ddc6", rain:"#d5dce8"}[mood(d)];
+  g.fillStyle = light; g.fillRect(0, 0, Wc, Hc);
+  g.fillStyle = mood(d) === "rain" ? "#3d6fb6" : "#f2a93b"; g.beginPath(); g.arc(Wc - 60, 60, 200, 0, 7); g.fill();
+  const ink = "#22264b", soft = "#5f6489", disp = '"Bricolage Grotesque", "Mukta", sans-serif', body = '"Mukta", "Atkinson Hyperlegible", sans-serif';
+  g.fillStyle = ink; g.font = `800 64px ${'"Mukta", sans-serif'}`; g.fillText("के लाउने?", 70, 120);
+  g.fillStyle = soft; g.font = `500 38px ${body}`; g.fillText(dayName(d.date).l, 70, 180);
+  g.fillStyle = ink; g.font = `800 62px ${disp}`;
+  wrap(g, headline(L), Wc - 140).slice(0, 3).forEach((ln, i) => g.fillText(ln, 70, 280 + i * 70));
+  const imgs = await Promise.all(L.map(o => svgImage(avatar(o, P))));
+  const n = imgs.length, w = n === 1 ? 420 : 400, h = w * 472 / 292, top = 470;
+  imgs.forEach((im, j) => {
+    const cx = n === 1 ? Wc / 2 : Wc / 2 + (j ? 1 : -1) * 250;
+    g.drawImage(im, cx - w / 2, top, w, h);
+    const o = L[j], time = {Morning:t.morning, Afternoon:t.afternoon, "All day":t.allDay}[o.time];
+    const temp = o.tRange ? `${r(o.tRange[0])}–${r(o.tRange[1])}°` : `${r(o.t)}°`;
+    g.textAlign = "center"; g.fillStyle = soft; g.font = `500 34px ${body}`; g.fillText(time, cx, top + h + 20);
+    g.fillStyle = ink; g.font = `800 76px ${disp}`; g.fillText(temp, cx, top + h + 96);
+    g.textAlign = "left";
+  });
+  const x = d.extras || {}, notes = [d.umbrella ? (P.ride ? t.raincoat : t.umbrella) : t.noRain];
+  if ((x.aqi_max ?? 0) >= 101) notes.push(`${t.maskQ} · AQI ${x.aqi_max}`);
+  g.fillStyle = ink; g.font = `700 36px ${body}`; g.textAlign = "center"; g.fillText(notes.join("   ·   "), Wc / 2, Hc - 110);
+  g.fillStyle = soft; g.font = `500 28px ${body}`; g.fillText(t.makeYours + "  binamraaa.github.io/Kathmandu_Climate_Insights", Wc / 2, Hc - 56);
+  const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+  const file = new File([blob], `k-laune-${d.date}.png`, {type:"image/png"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], text: `${headline(L)} – ${location.origin}${location.pathname}`}); } catch(e) {}
+  } else {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t.saved);
+  }
+}
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (FC) drawActions(); });
+window.addEventListener("appinstalled", () => { installEvt = null; if (FC) drawActions(); });
+const SHARE_ICON = '<svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const HOME_ICON = '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>';
+function drawActions(){
+  const t = T(), box = document.getElementById("actions"), d = FC.days[SEL];
+  const isToday = d.date === todayISO();
+  box.innerHTML = `<button class="act" type="button" id="share">${SHARE_ICON}${isToday ? t.shareToday : t.shareDay}</button>` +
+    (installEvt ? `<button class="act ghost" type="button" id="install">${HOME_ICON}${t.install}</button>` : "");
+  document.getElementById("share").onclick = () => shareLook().catch(() => toast(t.shareFail));
+  const ib = document.getElementById("install");
+  if (ib) ib.onclick = async () => { installEvt.prompt(); try { await installEvt.userChoice; } catch(e) {} installEvt = null; drawActions(); };
+}
+
+// Honest track record: what K Laune said the day before vs what the airport station saw.
+function drawTrack(){
+  const box = document.getElementById("track"), tr = FC && FC.track, t = T();
+  if (!tr || !tr.days || !tr.days.length) { box.hidden = true; return; }
+  const last = tr.days[tr.days.length - 1];
+  const miss = x => x == null;
+  const ok = dd => [[dd.said_max, dd.obs_max], [dd.said_min, dd.obs_min]].every(([s, o]) => miss(o) || Math.abs(s - o) <= 2);
+  const fmt = v => miss(v) ? "–" : `${r(v)}`;
+  const age = Math.round((new Date(todayISO()) - new Date(last.date)) / 864e5);
+  const when = age === 1 ? t.yesterday : dayName(last.date).l;
+  const good = tr.days.filter(ok).length;
+  let html = `<h2>${t.trackTitle}</h2>` +
+    `<p>${t.saidWas(when, fmt(last.said_max), fmt(last.said_min), fmt(last.obs_max), fmt(last.obs_min))}</p>` +
+    `<div class="dots14" aria-hidden="true">${tr.days.map(dd => `<i class="${ok(dd) ? "ok" : "off"}"></i>`).join("")}</div>` +
+    `<p>${t.within(good, tr.days.length)}</p>`;
+  if (tr.k && tr.k.max_mae != null) html += `<p class="soft">${t.avgMiss(tr.k.max_mae, tr.k.min_mae)}</p>`;
+  if (tr.wn3 && tr.wn3.n >= 5) html += `<p class="soft">${t.google(tr.wn3.max_mae, tr.wn3.min_mae, tr.wn3.n)}</p>`;
+  html += `<p class="soft">${t.checked}</p>`;
+  box.innerHTML = html; box.hidden = false;
+}
+function drawExtras(){ drawCheck(); drawActions(); drawTrack(); }
 function staticText(){
   const t = T(), g = FC && FC.generated_at ? new Date(FC.generated_at) : null;
   document.documentElement.lang = LANG === "ne" ? "ne" : "en";

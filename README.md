@@ -106,7 +106,20 @@ All scores are out-of-sample. MAE = mean absolute error in °C (lower is better)
 
 Lab scores aren't the same as real days, so every live forecast is logged in [`data/verification/forecast_log.csv`](data/verification/forecast_log.csv), next to a raw Open-Meteo forecast as a "typical weather app" reference. Observed weather from the MFD/DHM daily bulletin is added to `data/verification/observations.csv`, and `python -m src.verify report` prints a scorecard for days 1–3: error and warm/cold bias, clothing-band accuracy, range hit rate, and rain caught vs false alarms, side by side with the reference.
 
-The first live forecast (issued 12 October 2026) already shows the difference: for 13 October, K Laune said **28 °C, dry (5% rain)**; the raw weather-model reference said **24.5 °C, 69% rain**. Results will be published here once about 30 days are verified.
+The first live forecast (issued 12 October 2026) already shows the difference: for 13 October, K Laune said **28 °C, dry (5% rain)**; the raw weather-model reference said **24.5 °C, 69% rain**.
+
+**First 67 verified days (13 Oct – 19 Dec 2026), station SYNOP reports, mean error in °C:**
+
+| Tomorrow's forecast | K Laune | Typical app |
+| --- | --- | --- |
+| High | **1.07** | 1.37 |
+| Low | **1.10** | 1.56 |
+| Right clothing band | **76%** | 67% |
+| High inside the 80% range | 82% | – |
+
+What still needs work: in winter K Laune's highs ran about **1 °C warm** (MOS learned that the weather models run cold here, and this December they didn't), and the station-only model's day 2–3 highs were less accurate than the typical app's (1.5–1.7 vs 1.2–1.4 °C). From December 2026 a rolling bias fix (`src/bias_fix.py`) subtracts each model's average error over its last 14 verified days, capped at ±1.5 °C. Replayed over the same days with no look-ahead, it cuts tomorrow's high error from 1.07 to 0.78 °C and day 2–3 highs to 1.2–1.3 °C. Too few wet days so far to judge rain.
+
+**Next: Google's WeatherNext 3.** Google's newest forecast model (Sept 2026) includes a "station head" trained on weather-station reports, so it is the strongest outside forecast to measure K Laune against. Once access is approved, the Action logs its forecasts beside K Laune's for every day that has passed (`src/weathernext.py`), and the app's track record shows both. If it holds up, it becomes another input to MOS.
 
 ---
 

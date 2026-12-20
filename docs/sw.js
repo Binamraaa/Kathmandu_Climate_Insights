@@ -1,7 +1,7 @@
 /* के लाउने? service worker: works offline with the last forecast it saw.
    Network first for everything (updates show immediately when online),
    falling back to the cached copy when there is no connection. */
-const CACHE = "klaune-v1";
+const CACHE = "klaune-v2";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest",
                "icons/icon-192.png", "icons/icon-512.png", "forecast.json"];
 

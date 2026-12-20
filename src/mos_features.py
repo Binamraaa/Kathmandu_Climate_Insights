@@ -56,6 +56,13 @@ def outfit(q10, q50, q90, scale: float = LAYER_SCALE):
     return m, cov_lo, cov_hi, cov_hi > cov_lo
 
 
+def outfit_text(lo_band: int, hi_band: int, main_band: int, layer: bool) -> str:
+    if not layer:
+        return BAND_NAMES[main_band]
+    other = hi_band if main_band == lo_band else lo_band
+    return f"{BAND_NAMES[main_band]}, bring a layer for {BAND_NAMES[other].split(' (')[0].lower()}"
+
+
 # ---- Pruned feature set (MOS v2.1): fewer, more robust inputs for ~600 days of data
 CORE_STATION = ["anom_Max_lag0", "anom_Min_lag0", "anom_Max_mean3", "anom_Min_mean3", "anom_Max_mean7",
                 "anom_Min_mean7", "dtr", "precip_lag0", "precip_sum7", "wet_days_7", "days_since_wet"]

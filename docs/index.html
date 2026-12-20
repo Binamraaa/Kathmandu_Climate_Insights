@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>के लाउने? K Laune — what to wear in Kathmandu</title>
 <meta name="description" content="Kathmandu's forecast as an outfit on your own avatar: what to wear in the morning and afternoon, and whether to take an umbrella or raincoat.">
+<!-- Link previews (WhatsApp, Viber, Messenger, Facebook): today.png is redrawn with every forecast -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K Laune">
+<meta property="og:title" content="के लाउने? What to wear in Kathmandu today">
+<meta property="og:description" content="Today's forecast as an outfit on your own avatar, in Nepali or English. Checked every day against the airport station.">
+<meta property="og:url" content="https://binamraaa.github.io/Kathmandu_Climate_Insights/">
+<meta property="og:image" content="https://binamraaa.github.io/Kathmandu_Climate_Insights/today.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Today's high and low in Kathmandu and what to wear">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1a1d37">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,6 +33,7 @@
     <span class="logo" lang="ne">के लाउने?<small id="t-sub">K Laune, Kathmandu</small></span>
     <span class="hdr-right"><span id="badge"></span><button class="lang" id="lang" type="button" aria-label="Change language"></button><button class="me" id="me" type="button"></button></span>
   </header>
+  <div class="check" id="check" hidden></div>
   <p class="when" id="when">&nbsp;</p>
   <h1 id="headline">&nbsp;</h1>
   <div class="stage" id="stage" aria-live="polite"></div>
@@ -29,6 +41,8 @@
   <div class="chips" id="chips"></div>
   <div class="wear-row" id="wear"></div>
   <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+  <div class="actions" id="actions"></div>
+  <section class="track" id="track" hidden></section>
   <details>
     <summary id="t-about"></summary>
     <p id="conf"></p>

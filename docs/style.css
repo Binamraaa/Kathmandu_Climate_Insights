@@ -82,6 +82,30 @@ details p{margin:8px 0}
 .credit{font-size:12px; color:var(--ink-soft); margin-top:10px}
 .credit a,details a{color:inherit}
 
+/* ---- Daily comfort check, share / install, track record ---- */
+.check{margin:16px 0 0; padding:12px 14px; border-radius:16px; background:var(--card); text-align:center}
+.check p{margin:0 0 8px; font-weight:700}
+.check small{display:block; font-weight:400; font-size:13px; color:var(--ink-soft); margin-top:2px}
+.check .row{display:flex; gap:6px; justify-content:center; flex-wrap:wrap}
+.check button{appearance:none; border:1px solid var(--line); background:transparent; color:inherit; font:inherit; font-weight:700; font-size:14px; border-radius:999px; padding:7px 12px; cursor:pointer}
+.check button:hover{background:var(--sky)}
+.check .x{position:absolute; right:6px; top:4px; border:0; padding:4px 8px; font-weight:400; color:var(--ink-soft)}
+.check{position:relative}
+@media (prefers-reduced-motion:no-preference){.check:not([hidden]){animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}}
+.actions{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:-6px 0 18px}
+.actions:empty{display:none}
+.act{display:inline-flex; align-items:center; gap:7px; appearance:none; border:0; background:var(--ink); color:var(--sheet); font:inherit; font-weight:700; font-size:15px; border-radius:999px; padding:10px 16px; cursor:pointer}
+.act.ghost{background:transparent; color:inherit; border:1px solid var(--line)}
+.act svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.track{margin:0 0 18px; padding:14px 16px; border-radius:16px; background:var(--card); font-size:15px}
+.track h2{font-family:var(--display); font-weight:800; font-size:19px; letter-spacing:-.01em; margin:0 0 6px}
+.track p{margin:4px 0}
+.track .soft{color:var(--ink-soft); font-size:13px}
+.dots14{display:flex; gap:4px; margin:10px 0 4px}
+.dots14 i{flex:1; height:8px; border-radius:4px; background:var(--line)}
+.dots14 i.ok{background:#4e9a8e} .dots14 i.off{background:var(--marigold)}
+.toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--ink); color:var(--sheet); padding:10px 16px; border-radius:999px; font-weight:700; font-size:14px; z-index:20; max-width:90vw; text-align:center}
+
 /* ---- Make-your-avatar sheet ---- */
 .sheet{position:fixed; inset:0; z-index:10; display:none; background:rgba(20,22,45,.45); padding:env(safe-area-inset-top,0px) 0 0}
 .sheet.open{display:flex; align-items:flex-end; justify-content:center}

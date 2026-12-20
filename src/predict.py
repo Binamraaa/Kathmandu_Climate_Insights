@@ -17,7 +17,7 @@ import xgboost as xgb
 
 from src.features import VARS, build_features, load_station_csv
 from src.model_io import MODELS_DIR, _read_meta, load_rain_models, load_temp_models
-from src.mos_features import BAND_NAMES, assemble, outfit
+from src.mos_features import BAND_NAMES, assemble, outfit, outfit_text
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -68,13 +68,6 @@ def nwp_for_day(mos, day: pd.Timestamp, live: bool) -> dict:
         except Exception as e:  # noqa: BLE001
             print(f"  (weather model {model} unavailable: {e})")
     return out
-
-
-def outfit_text(lo_band: int, hi_band: int, main_band: int, layer: bool) -> str:
-    if not layer:
-        return BAND_NAMES[main_band]
-    other = hi_band if main_band == lo_band else lo_band
-    return f"{BAND_NAMES[main_band]}, bring a layer for {BAND_NAMES[other].split(' (')[0].lower()}"
 
 
 def forecast(daily: pd.DataFrame, temp: dict, rain: dict, mos=None, live=False) -> dict:
