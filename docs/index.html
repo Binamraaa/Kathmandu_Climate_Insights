@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // The old GitHub address forwards to the new one, keeping the page and query. Runs only on github.io, so it cannot loop.
+  if (location.hostname === "binamraaa.github.io") {
+    location.replace("https://klaune.binamrabhusal.com.np" + location.pathname.replace(/^\/Kathmandu_Climate_Insights/i, "")
+      + location.search + location.hash);
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>के लाउने? K Laune — what to wear in Kathmandu</title>
 <meta name="description" content="Kathmandu's forecast as an outfit on your own avatar: what to wear in the morning and afternoon, and whether to take an umbrella or raincoat.">
@@ -10,8 +17,8 @@
 <meta property="og:site_name" content="K Laune">
 <meta property="og:title" content="के लाउने? What to wear in Kathmandu today">
 <meta property="og:description" content="Today's forecast as an outfit on your own avatar, in Nepali or English. Checked every day against the airport station.">
-<meta property="og:url" content="https://binamraaa.github.io/Kathmandu_Climate_Insights/">
-<meta property="og:image" content="https://binamraaa.github.io/Kathmandu_Climate_Insights/today.png">
+<meta property="og:url" content="https://klaune.binamrabhusal.com.np/">
+<meta property="og:image" content="https://klaune.binamrabhusal.com.np/today.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Today's high and low in Kathmandu and what to wear">

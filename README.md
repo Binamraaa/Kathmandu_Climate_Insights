@@ -2,7 +2,7 @@
 
 **Kathmandu's weather forecast, translated into what to wear.** This repository holds a two-year journey: a temperature-forecasting study on 25 years of Kathmandu station data (2025), rebuilt in 2026 into a live forecasting system that corrects global weather models for the Kathmandu Valley and powers a small bilingual web app. The app dresses a personal avatar for tomorrow: morning and afternoon outfits, alternatives, and whether to take an umbrella (or a raincoat, if you ride a scooter).
 
-**Live app: https://binamraaa.github.io/Kathmandu_Climate_Insights/**
+**Live app: https://klaune.binamrabhusal.com.np/**
 
 [![Daily forecast](https://github.com/Binamraaa/Kathmandu_Climate_Insights/actions/workflows/forecast.yml/badge.svg)](https://github.com/Binamraaa/Kathmandu_Climate_Insights/actions/workflows/forecast.yml)
 

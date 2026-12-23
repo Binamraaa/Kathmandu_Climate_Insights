@@ -2,7 +2,7 @@
 
 Day-ahead weather forecasting for Kathmandu Airport (DHM station), turned into a
 bilingual "what to wear" web app. Owner: Binamra Bhusal (Binamraaa on GitHub).
-Live app: https://binamraaa.github.io/Kathmandu_Climate_Insights/
+Live app: https://klaune.binamrabhusal.com.np/
 
 ## Environment
 

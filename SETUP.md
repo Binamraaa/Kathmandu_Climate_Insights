@@ -147,7 +147,7 @@ Then on GitHub:
 1. **Settings → Pages → Deploy from a branch**, branch `main`, folder `/docs`. Save.
 2. **Settings → Actions → General → Workflow permissions → Read and write permissions.**
 3. **Actions → "Daily forecast" → Run workflow** to create the first live `forecast.json`.
-4. The app is at `https://binamraaa.github.io/Kathmandu_Climate_Insights/`. The job runs twice a day (about 05:25 and 17:32 Nepal time; GitHub can delay scheduled runs by up to an hour or more) and commits the forecast and log. "Run workflow" lets you choose auto, morning or evening. On a phone, "Add to Home Screen" makes it feel like an app.
+4. The app is at `https://klaune.binamrabhusal.com.np/`. The job runs twice a day (about 05:25 and 17:32 Nepal time; GitHub can delay scheduled runs by up to an hour or more) and commits the forecast and log. "Run workflow" lets you choose auto, morning or evening. On a phone, "Add to Home Screen" makes it feel like an app.
 
 Once the Action runs, delete the Windows task (section 4), and `git pull` before adding observations.
 

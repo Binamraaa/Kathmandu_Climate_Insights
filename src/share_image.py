@@ -89,7 +89,7 @@ def draw(fc: dict) -> Image.Image:
     for i, line in enumerate(lines):
         g.text((70, y), line, font=font(32, i == 0), fill=INK if i == 0 else SOFT)
         y += 48
-    g.text((W - 70, H - 26), "Make your own avatar: binamraaa.github.io/Kathmandu_Climate_Insights",
+    g.text((W - 70, H - 26), "Make your own avatar: klaune.binamrabhusal.com.np",
            font=font(22), fill=SOFT, anchor="rs")
     return img
 

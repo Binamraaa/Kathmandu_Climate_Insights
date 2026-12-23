@@ -744,7 +744,7 @@ async function shareLook(){
   const x = d.extras || {}, notes = [d.umbrella ? (P.ride ? t.raincoat : t.umbrella) : t.noRain];
   if ((x.aqi_max ?? 0) >= 101) notes.push(`${t.maskQ} · AQI ${x.aqi_max}`);
   g.fillStyle = ink; g.font = `700 36px ${body}`; g.textAlign = "center"; g.fillText(notes.join("   ·   "), Wc / 2, Hc - 110);
-  g.fillStyle = soft; g.font = `500 28px ${body}`; g.fillText(t.makeYours + "  binamraaa.github.io/Kathmandu_Climate_Insights", Wc / 2, Hc - 56);
+  g.fillStyle = soft; g.font = `500 28px ${body}`; g.fillText(t.makeYours + "  klaune.binamrabhusal.com.np", Wc / 2, Hc - 56);
   const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
   const file = new File([blob], `k-laune-${d.date}.png`, {type:"image/png"});
   if (navigator.canShare && navigator.canShare({files:[file]})) {
