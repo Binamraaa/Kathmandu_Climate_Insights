@@ -871,16 +871,22 @@ issued,target,horizon,source,max,min,max_lo,max_hi,rain_prob,umbrella,live,run,m
 2026-12-25,2026-12-28,3,Champion v2 / Rain v1 + bias fix,18.8,4.3,,,0.05,False,True,evening,20.3
 2026-12-25,2026-12-28,3,Champion v2 / Rain v1 + bias fix,18.8,4.3,,,0.05,False,True,morning,20.3
 2026-12-27,2026-12-28,1,MOS v2.1 (pruned) (6 weather models) + bias fix,19.9,7.8,17.3,21.8,0.12,False,True,evening,21.1
+2026-12-27,2026-12-28,1,MOS v2.1 (pruned) (6 weather models) + bias fix,20.4,7.8,17.6,22.1,0.04,False,True,morning,21.5
 2026-12-27,2026-12-28,1,Open-Meteo raw (reference),17.9,11.0,,,0.14,False,True,evening,
+2026-12-27,2026-12-28,1,Open-Meteo raw (reference),19.6,12.0,,,0.08,False,True,morning,
 2026-12-26,2026-12-28,2,Open-Meteo raw (reference),20.0,10.3,,,0.12,False,True,evening,
 2026-12-26,2026-12-28,2,Open-Meteo raw (reference),21.3,10.8,,,0.32,False,True,morning,
 2026-12-25,2026-12-28,3,Open-Meteo raw (reference),20.7,13.2,,,0.08,False,True,evening,
 2026-12-25,2026-12-28,3,Open-Meteo raw (reference),19.3,11.0,,,0.14,False,True,morning,
 2026-12-27,2026-12-29,2,Champion v2 / Rain v1 + bias fix,20.3,5.8,,,0.05,False,True,evening,21.2
+2026-12-27,2026-12-29,2,Champion v2 / Rain v1 + bias fix,20.3,5.8,,,0.05,False,True,morning,21.1
 2026-12-26,2026-12-29,3,Champion v2 / Rain v1 + bias fix,19.3,4.2,,,0.05,False,True,evening,20.8
 2026-12-26,2026-12-29,3,Champion v2 / Rain v1 + bias fix,19.3,4.2,,,0.05,False,True,morning,20.8
 2026-12-27,2026-12-29,2,Open-Meteo raw (reference),19.5,8.3,,,0.25,False,True,evening,
+2026-12-27,2026-12-29,2,Open-Meteo raw (reference),19.1,9.3,,,0.31,False,True,morning,
 2026-12-26,2026-12-29,3,Open-Meteo raw (reference),18.3,8.0,,,0.29,False,True,evening,
 2026-12-26,2026-12-29,3,Open-Meteo raw (reference),19.0,8.3,,,0.59,True,True,morning,
 2026-12-27,2026-12-30,3,Champion v2 / Rain v1 + bias fix,19.3,4.2,,,0.05,False,True,evening,20.4
+2026-12-27,2026-12-30,3,Champion v2 / Rain v1 + bias fix,19.3,4.2,,,0.05,False,True,morning,20.4
 2026-12-27,2026-12-30,3,Open-Meteo raw (reference),18.2,8.3,,,0.03,False,True,evening,
+2026-12-27,2026-12-30,3,Open-Meteo raw (reference),18.1,9.1,,,0.05,False,True,morning,
