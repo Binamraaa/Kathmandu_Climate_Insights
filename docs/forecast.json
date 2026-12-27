@@ -1,5 +1,5 @@
 {
-  "issued_for": "2026-12-26",
+  "issued_for": "2026-12-27",
   "days": [
     {
       "date": "2026-12-27",
@@ -38,33 +38,68 @@
     },
     {
       "date": "2026-12-28",
-      "horizon": 2,
-      "model": "Champion v2 / Rain v1 + bias fix",
-      "max_temp_c": 20.4,
-      "min_temp_c": 5.9,
-      "rain_prob": 0.06,
+      "horizon": 1,
+      "model": "MOS v2.1 (pruned) (6 weather models) + bias fix",
+      "max_temp_c": 19.9,
+      "min_temp_c": 7.8,
+      "rain_prob": 0.12,
       "umbrella": false,
-      "outfit": "Warm (20–25°C)",
-      "layer": false,
-      "run": "morning",
-      "updated_at": "2026-12-27T05:27+05:45",
-      "max_raw_c": 21.5,
-      "bias_fix_c": -1.09,
+      "outfit": "Mild (15–20°C), bring a layer for warm",
+      "layer": true,
+      "max_range_c": [
+        17.3,
+        21.8
+      ],
+      "min_range_c": [
+        6.0,
+        8.7
+      ],
+      "run": "evening",
+      "updated_at": "2026-12-27T19:33+05:45",
+      "max_raw_c": 21.1,
+      "bias_fix_c": -1.21,
       "bias_fix_days": 14,
       "extras": {
-        "uv_max": 4.95,
-        "gust_max": 29.5,
-        "rh_mean": 62,
-        "feels_max_adj": -2.0,
-        "feels_min_adj": -1.1,
-        "morning_frac": 0.34,
-        "evening_frac": 0.15,
-        "aqi_max": 169,
-        "pm25_max": 109.0
+        "uv_max": 4.7,
+        "gust_max": 15.5,
+        "rh_mean": 63,
+        "feels_max_adj": -1.1,
+        "feels_min_adj": -1.5,
+        "morning_frac": 0.39,
+        "evening_frac": 0.42,
+        "aqi_max": 173,
+        "pm25_max": 110.4
       }
     },
     {
       "date": "2026-12-29",
+      "horizon": 2,
+      "model": "Champion v2 / Rain v1 + bias fix",
+      "max_temp_c": 20.3,
+      "min_temp_c": 5.8,
+      "rain_prob": 0.05,
+      "umbrella": false,
+      "outfit": "Warm (20–25°C)",
+      "layer": false,
+      "run": "evening",
+      "updated_at": "2026-12-27T19:33+05:45",
+      "max_raw_c": 21.2,
+      "bias_fix_c": -0.88,
+      "bias_fix_days": 14,
+      "extras": {
+        "uv_max": 4.95,
+        "gust_max": 23.4,
+        "rh_mean": 65,
+        "feels_max_adj": -2.0,
+        "feels_min_adj": -1.0,
+        "morning_frac": 0.54,
+        "evening_frac": 0.33,
+        "aqi_max": 165,
+        "pm25_max": 94.3
+      }
+    },
+    {
+      "date": "2026-12-30",
       "horizon": 3,
       "model": "Champion v2 / Rain v1 + bias fix",
       "max_temp_c": 19.3,
@@ -73,26 +108,26 @@
       "umbrella": false,
       "outfit": "Mild (15–20°C)",
       "layer": false,
-      "run": "morning",
-      "updated_at": "2026-12-27T05:27+05:45",
-      "max_raw_c": 20.8,
-      "bias_fix_c": -1.49,
+      "run": "evening",
+      "updated_at": "2026-12-27T19:33+05:45",
+      "max_raw_c": 20.4,
+      "bias_fix_c": -1.12,
       "bias_fix_days": 14,
       "extras": {
-        "uv_max": 4.9,
-        "gust_max": 20.5,
-        "rh_mean": 79,
-        "feels_max_adj": -1.0,
-        "feels_min_adj": -1.0,
-        "morning_frac": 0.5,
-        "evening_frac": 0.31,
-        "aqi_max": 159,
-        "pm25_max": 77.3
+        "uv_max": 4.95,
+        "gust_max": 29.9,
+        "rh_mean": 62,
+        "feels_max_adj": -2.3,
+        "feels_min_adj": -1.4,
+        "morning_frac": 0.43,
+        "evening_frac": 0.28,
+        "aqi_max": 149,
+        "pm25_max": 85.0
       }
     }
   ],
-  "mode": "morning",
-  "generated_at": "2026-12-27T05:27+05:45",
+  "mode": "evening",
+  "generated_at": "2026-12-27T19:33+05:45",
   "input_source": "Open-Meteo (bias-corrected)",
   "track": {
     "days": [
