@@ -2,71 +2,36 @@
   "issued_for": "2026-12-28",
   "days": [
     {
-      "date": "2026-12-28",
-      "horizon": 1,
-      "model": "MOS v2.1 (pruned) (6 weather models) + bias fix",
-      "max_temp_c": 20.4,
-      "min_temp_c": 7.8,
-      "rain_prob": 0.04,
-      "umbrella": false,
-      "outfit": "Warm (20–25°C), bring a layer for mild",
-      "layer": true,
-      "max_range_c": [
-        17.6,
-        22.1
-      ],
-      "min_range_c": [
-        5.9,
-        8.8
-      ],
-      "run": "morning",
-      "updated_at": "2026-12-28T05:42+05:45",
-      "max_raw_c": 21.5,
-      "bias_fix_c": -1.11,
-      "bias_fix_days": 14,
-      "extras": {
-        "uv_max": 4.75,
-        "gust_max": 15.1,
-        "rh_mean": 60,
-        "feels_max_adj": -1.8,
-        "feels_min_adj": -1.2,
-        "morning_frac": 0.38,
-        "evening_frac": 0.24,
-        "aqi_max": 168,
-        "pm25_max": 112.9
-      }
-    },
-    {
       "date": "2026-12-29",
       "horizon": 1,
       "model": "MOS v2.1 (pruned) (6 weather models) + bias fix",
-      "max_temp_c": 19.6,
+      "max_temp_c": 19.8,
       "min_temp_c": 7.6,
-      "rain_prob": 0.06,
+      "rain_prob": 0.04,
       "umbrella": false,
       "outfit": "Mild (15–20°C), bring a layer for warm",
       "layer": true,
       "max_range_c": [
         17.8,
-        21.5
+        21.6
       ],
       "min_range_c": [
-        5.8,
+        5.7,
         8.8
       ],
-      "run": "evening",
-      "updated_at": "2026-12-28T22:49+05:45",
-      "max_raw_c": 21.0,
-      "bias_fix_c": -1.41,
+      "run": "morning",
+      "updated_at": "2026-12-29T01:03+05:45",
+      "max_raw_c": 21.1,
+      "bias_fix_c": -1.32,
       "bias_fix_days": 14,
       "extras": {
-        "uv_max": 4.9,
-        "gust_max": 26.3,
-        "rh_mean": 59,
-        "feels_max_adj": -2.3,
-        "feels_min_adj": -1.6,
-        "morning_frac": 0.23,
-        "evening_frac": 0.33,
+        "uv_max": 4.85,
+        "gust_max": 24.8,
+        "rh_mean": 58,
+        "feels_max_adj": -1.6,
+        "feels_min_adj": -2.0,
+        "morning_frac": 0.33,
+        "evening_frac": 0.27,
         "aqi_max": 167,
         "pm25_max": 116.4
       }
@@ -81,19 +46,19 @@
       "umbrella": false,
       "outfit": "Mild (15–20°C)",
       "layer": false,
-      "run": "evening",
-      "updated_at": "2026-12-28T22:49+05:45",
+      "run": "morning",
+      "updated_at": "2026-12-29T01:03+05:45",
       "max_raw_c": 20.0,
-      "bias_fix_c": -1.04,
+      "bias_fix_c": -0.97,
       "bias_fix_days": 14,
       "extras": {
         "uv_max": 4.95,
-        "gust_max": 30.2,
-        "rh_mean": 60,
-        "feels_max_adj": -2.5,
-        "feels_min_adj": -1.3,
-        "morning_frac": 0.56,
-        "evening_frac": 0.3,
+        "gust_max": 30.6,
+        "rh_mean": 59,
+        "feels_max_adj": -2.7,
+        "feels_min_adj": -1.5,
+        "morning_frac": 0.53,
+        "evening_frac": 0.33,
         "aqi_max": 156,
         "pm25_max": 89.6
       }
@@ -102,42 +67,35 @@
       "date": "2026-12-31",
       "horizon": 3,
       "model": "Champion v2 / Rain v1 + bias fix",
-      "max_temp_c": 18.5,
+      "max_temp_c": 18.6,
       "min_temp_c": 4.0,
       "rain_prob": 0.06,
       "umbrella": false,
       "outfit": "Mild (15–20°C)",
       "layer": false,
-      "run": "evening",
-      "updated_at": "2026-12-28T22:49+05:45",
+      "run": "morning",
+      "updated_at": "2026-12-29T01:03+05:45",
       "max_raw_c": 19.7,
-      "bias_fix_c": -1.19,
+      "bias_fix_c": -1.14,
       "bias_fix_days": 14,
       "extras": {
-        "uv_max": 4.8,
-        "gust_max": 25.6,
-        "rh_mean": 61,
+        "uv_max": 4.7,
+        "gust_max": 23.4,
+        "rh_mean": 57,
         "feels_max_adj": -2.3,
         "feels_min_adj": -2.5,
-        "morning_frac": 0.37,
-        "evening_frac": 0.33,
+        "morning_frac": 0.38,
+        "evening_frac": 0.34,
         "aqi_max": 156,
         "pm25_max": 107.1
       }
     }
   ],
-  "mode": "evening",
-  "generated_at": "2026-12-28T22:49+05:45",
+  "mode": "morning",
+  "generated_at": "2026-12-29T01:03+05:45",
   "input_source": "Open-Meteo (bias-corrected)",
   "track": {
     "days": [
-      {
-        "date": "2026-12-13",
-        "said_max": 17.4,
-        "said_min": 6.7,
-        "obs_max": 17.0,
-        "obs_min": 10.2
-      },
       {
         "date": "2026-12-14",
         "said_max": 17.9,
@@ -228,20 +186,27 @@
         "said_min": 7.9,
         "obs_max": 16.8,
         "obs_min": 10.6
+      },
+      {
+        "date": "2026-12-28",
+        "said_max": 19.9,
+        "said_min": 7.8,
+        "obs_max": 19.1,
+        "obs_min": 9.0
       }
     ],
     "n": 14,
     "k": {
       "n": 14,
       "max_mae": 1.0,
-      "min_mae": 1.4,
-      "within2": 10
+      "min_mae": 1.2,
+      "within2": 11
     },
     "app": {
       "n": 14,
-      "max_mae": 1.0,
-      "min_mae": 2.6,
-      "within2": 7
+      "max_mae": 0.9,
+      "min_mae": 2.5,
+      "within2": 8
     }
   },
   "location": "Kathmandu (Tribhuvan Airport)"
